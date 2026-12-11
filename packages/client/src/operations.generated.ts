@@ -6162,6 +6162,7 @@ export type GetObservationsResponse = {
       total_tokens: number;
       cache_hit_rate: number | null;
       overflow: boolean;
+      cost_usd?: number;
       status: "reported" | "unavailable";
     };
     observation_only: true;
@@ -6181,6 +6182,7 @@ export type GetObservationsResponse = {
     total_tokens: number | null;
     cache_hit_rate: number | null;
     overflow: boolean;
+    cost_usd?: number;
     status: "partial" | "unavailable";
     models: Array<{
       input_tokens: number | null;
@@ -6190,6 +6192,7 @@ export type GetObservationsResponse = {
       total_tokens: number | null;
       cache_hit_rate: number | null;
       overflow: boolean;
+      cost_usd?: number;
       model: string;
     }>;
     daily: Array<{

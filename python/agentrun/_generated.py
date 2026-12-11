@@ -9383,7 +9383,7 @@ class GetObservationsResponseSessionsItem(_GetObservationsResponseSessionsItemRe
     project_name: str
 
 
-class GetObservationsResponseSessionsItemUsage(TypedDict):
+class _GetObservationsResponseSessionsItemUsageRequired(TypedDict):
     input_tokens: int
     output_tokens: int
     cache_read_tokens: int | None
@@ -9392,6 +9392,10 @@ class GetObservationsResponseSessionsItemUsage(TypedDict):
     cache_hit_rate: float | None
     overflow: bool
     status: Literal["reported", "unavailable"]
+
+
+class GetObservationsResponseSessionsItemUsage(_GetObservationsResponseSessionsItemUsageRequired, total=False):
+    cost_usd: float
 
 
 class _GetObservationsResponseSessionsItemLearningRequired(TypedDict):
@@ -9405,7 +9409,7 @@ class GetObservationsResponseSessionsItemLearning(_GetObservationsResponseSessio
     mode: Literal["off", "notes", "corrections", "workflows"]
 
 
-class GetObservationsResponseUsage(TypedDict):
+class _GetObservationsResponseUsageRequired(TypedDict):
     input_tokens: int | None
     output_tokens: int | None
     cache_read_tokens: int | None
@@ -9418,7 +9422,11 @@ class GetObservationsResponseUsage(TypedDict):
     daily: list[GetObservationsResponseUsageDailyItem]
 
 
-class GetObservationsResponseUsageModelsItem(TypedDict):
+class GetObservationsResponseUsage(_GetObservationsResponseUsageRequired, total=False):
+    cost_usd: float
+
+
+class _GetObservationsResponseUsageModelsItemRequired(TypedDict):
     input_tokens: int | None
     output_tokens: int | None
     cache_read_tokens: int | None
@@ -9427,6 +9435,10 @@ class GetObservationsResponseUsageModelsItem(TypedDict):
     cache_hit_rate: float | None
     overflow: bool
     model: str
+
+
+class GetObservationsResponseUsageModelsItem(_GetObservationsResponseUsageModelsItemRequired, total=False):
+    cost_usd: float
 
 
 class GetObservationsResponseUsageDailyItem(TypedDict):
